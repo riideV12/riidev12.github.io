@@ -1,24 +1,42 @@
-# Website Profil Riyoo (RiideV)
+# riidev12.github.io
 
-Website profil pribadi milik **Riyoo** (RiideV / Progamer) — developer dari Pontianak, Kalimantan Barat yang fokus belajar bikin Web & Bot WhatsApp lewat Termux.
+Website profil saya, **Riyoo (RiideV)** — Progamer dan pengoprek Termux dari Pontianak, Kalimantan Barat.
 
-🌐 **Live:** https://riidev12.github.io
+Dibuat pakai HP lewat Termux, lalu diterbitkan sebagai GitHub Pages.
+
+## Live
+
+<https://riidev12.github.io>
 
 ## Isi Website
 
-- **Tentang saya** — nama, julukan, asal, dan hobi (ngoprek Termux)
-- **Keahlian** — Termux/Linux, bikin web (HTML & CSS), dan Bot WhatsApp
-- **Project di GitHub** — tautan ke repo `ai-nya-seprita`, `web.pertama.gueV1`, dan repo ini
-- **Kontak** — GitHub `riideV12` dan WhatsApp
+- **Tentang** — nama, julukan, asal, dan hobi (ngoprek Termux)
+- **Keahlian** — Termux/Linux, bikin Web (HTML & CSS), Bot WhatsApp
+- **Project** — tautan ke repo `ai-nya-seprita` dan `web.pertama.gueV1`
+- **Kontak** — GitHub dan WhatsApp
 
-## Cara Menjalankan Lokal
+## Struktur File
 
-Cukup buka file `index.html` di browser. Tidak perlu build atau server khusus.
+```text
+.
+├── index.html   # Halaman utama (HTML + CSS + sedikit JavaScript, 1 file)
+└── README.md    # Catatan repo ini
+```
 
-## Teknologi
+## Cara Mengubah
 
-- HTML5 + CSS (satu file `index.html`, tanpa framework)
-- JavaScript kecil untuk tahun otomatis di footer
-- Diterbitkan lewat GitHub Pages
+1. Edit `index.html` (teks profilnya ada di bagian Tentang, Keahlian, Project, Kontak)
+2. Commit perubahan:
 
-Dibuat pakai HP lewat Termux.
+   ```bash
+   git add .
+   git commit -m "update profil"
+   git push
+   ```
+
+3. GitHub Pages akan memperbarui website secara otomatis setelah push.
+
+## Kontak
+
+- GitHub: <https://github.com/riideV12>
+- WhatsApp: <https://wa.me/6285393087071>
