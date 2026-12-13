@@ -1,8 +1,8 @@
 # riidev12.github.io
 
-Website profil saya, **Riyoo (RiideV)** — Progamer dan pengoprek Termux dari Pontianak, Kalimantan Barat.
+Website profil saya, **Riyoo (RiideV)** — Progamer dan calon Engineering Developer dari Pontianak, Kalimantan Barat.
 
-Dibuat pakai HP lewat Termux, lalu diterbitkan sebagai GitHub Pages.
+Dibuat pakai HP dari HP, lalu diterbitkan sebagai GitHub Pages.
 
 ## Live
 
@@ -10,8 +10,9 @@ Dibuat pakai HP lewat Termux, lalu diterbitkan sebagai GitHub Pages.
 
 ## Isi Website
 
-- **Tentang** — nama, julukan, asal, dan hobi (ngoprek Termux)
-- **Keahlian** — Termux/Linux, bikin Web (HTML & CSS), Bot WhatsApp
+- **Tentang** — nama, julukan, asal, dan hobi (Calon Engineering Developer)
+- **Keahlian** — Mobile Development/Linux, bikin Web (HTML & CSS), Bot WhatsApp
+- **Tujuan belajar** — menjadi Engineering Developer yang bisa membangun project dari HP
 - **Project** — tautan ke repo `ai-nya-seprita` dan `web.pertama.gueV1`
 - **Kontak** — GitHub dan WhatsApp
 
