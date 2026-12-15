@@ -3,8 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Website profil Riyoo (RiideV) - Progamer dan calon Engineering Developer dari Pontianak, Kalimantan Barat. Bisa bikin Web dan Bot WhatsApp.">
-<title>Riyoo (RiideV) - Profil</title>
+<meta name="description" content="Semua link Riyoo (RiideV) dalam satu halaman: GitHub, WhatsApp, Facebook, dan portofolio project.">
+<meta name="theme-color" content="#0b0f14">
+<meta property="og:title" content="Riyoo (RiideV) — Semua Link Saya">
+<meta property="og:description" content="GitHub, WhatsApp, Facebook, dan portofolio project Riyoo dari Pontianak. Dibuat pakai HP dari HP.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://riidev12.github.io/">
+<title>Riyoo (RiideV) — Semua Link Saya</title>
 <style>
   :root {
     --bg: #0b0f14;
@@ -16,84 +21,127 @@
     --accent-dark: #0b2e21;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--bg);
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(46, 229, 157, .14), transparent 45%),
+      radial-gradient(circle at 90% 12%, rgba(64, 140, 255, .10), transparent 42%),
+      var(--bg);
+    background-attachment: fixed;
     color: var(--text);
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
     line-height: 1.6;
   }
   a { color: inherit; }
-  .wrap { width: min(100% - 32px, 960px); margin: 0 auto; }
+  button { font: inherit; }
+  .wrap { width: min(100% - 32px, 480px); margin: 0 auto; padding: 44px 0 36px; }
 
-  header.site {
-    position: sticky;
-    top: 0;
-    background: rgba(11, 15, 20, .92);
-    border-bottom: 1px solid var(--line);
-    backdrop-filter: blur(8px);
-    z-index: 10;
-  }
-  nav {
+  .profile { text-align: center; }
+  .avatar {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 14px 0;
-    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--accent-dark);
+    background: linear-gradient(140deg, var(--accent), #7dd3fc);
+    border: 3px solid rgba(255, 255, 255, .18);
+    box-shadow: 0 16px 36px -14px rgba(46, 229, 157, .55);
   }
-  .brand { font-weight: 800; letter-spacing: .02em; }
-  .brand span { color: var(--accent); }
-  nav .links { display: flex; gap: 18px; flex-wrap: wrap; }
-  nav .links a { color: var(--muted); text-decoration: none; font-size: .95rem; }
-  nav .links a:hover { color: var(--accent); }
-
-  .hero { padding: 72px 0 56px; text-align: center; }
   .badge {
     display: inline-block;
-    padding: 6px 14px;
+    padding: 5px 13px;
     border: 1px solid var(--line);
     border-radius: 999px;
     color: var(--muted);
-    font-size: .85rem;
+    font-size: .82rem;
     background: var(--surface);
-    margin-bottom: 20px;
+    margin-bottom: 10px;
   }
-  .hero h1 { font-size: clamp(2.2rem, 8vw, 3.8rem); margin: 0 0 12px; line-height: 1.15; }
-  .hero h1 .name { color: var(--accent); }
-  .hero p.lead { color: var(--muted); font-size: 1.12rem; max-width: 560px; margin: 0 auto 28px; }
-  .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .btn {
-    display: inline-block;
-    padding: 12px 26px;
-    border-radius: 999px;
-    text-decoration: none;
-    font-weight: 700;
-    border: 1px solid var(--accent);
-  }
-  .btn.primary { background: var(--accent); color: var(--accent-dark); }
-  .btn.ghost { color: var(--accent); background: transparent; }
-  .btn:hover { opacity: .88; }
+  h1 { font-size: clamp(1.9rem, 8vw, 2.4rem); margin: 0 0 6px; line-height: 1.15; }
+  h1 .name { color: var(--accent); }
+  .bio { color: var(--muted); margin: 0 auto 22px; max-width: 380px; }
+  .bio strong { color: var(--text); font-weight: 700; }
 
-  section { padding: 36px 0; }
-  .section-title { font-size: 1.5rem; margin: 0 0 6px; }
-  .section-sub { color: var(--muted); margin: 0 0 24px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-  .card {
+  .share-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+  .share-btn {
+    cursor: pointer;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--accent);
+    font-weight: 700;
+    transition: opacity .15s, transform .15s;
+  }
+  .share-btn.primary { background: var(--accent); color: var(--accent-dark); }
+  .share-btn.ghost { background: transparent; color: var(--accent); }
+  .share-btn:hover { opacity: .88; }
+  .share-btn:active { transform: scale(.98); }
+
+  .links { display: grid; gap: 12px; }
+  .linkrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 22px;
+    border-radius: 18px;
+    padding: 14px;
+    transition: transform .15s, border-color .15s;
   }
-  .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
-  .card p { margin: 0; color: var(--muted); }
-  .card a { color: var(--accent); font-weight: 700; text-decoration: none; }
-  .card a:hover { text-decoration: underline; }
-  .tag {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 3px 10px;
+  .linkrow:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .icon {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+  }
+  .icon.wa { background: #0f3d27; }
+  .icon.gh { background: #223140; }
+  .icon.fb { background: #153a6b; font-weight: 800; color: #dbeafe; }
+  .icon.pf { background: #3a2d10; }
+  .link-main { flex: 1; min-width: 0; text-decoration: none; }
+  .link-title { display: block; font-weight: 800; line-height: 1.3; }
+  .link-sub { display: block; color: var(--muted); font-size: .88rem; overflow-wrap: anywhere; }
+  .copy-btn {
+    flex: none;
+    cursor: pointer;
+    min-height: 40px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font-size: .82rem;
+    font-weight: 700;
+    transition: border-color .15s, color .15s;
+  }
+  .copy-btn:hover, .copy-btn:active { border-color: var(--accent); color: var(--accent); }
+
+  .about {
+    margin-top: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px;
+  }
+  .about h2 { font-size: 1.05rem; margin: 0 0 4px; }
+  .about .row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .about .row:last-of-type { border-bottom: none; }
+  .about dt { color: var(--muted); }
+  .about dd { margin: 0; font-weight: 700; text-align: right; }
+  .about dl { margin: 0; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .chip {
+    padding: 3px 11px;
     border-radius: 999px;
     background: var(--accent-dark);
     color: var(--accent);
@@ -101,136 +149,174 @@
     font-weight: 700;
   }
 
-  .about { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-  .about .row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .about .row dt { color: var(--muted); }
-  .about .row dd { margin: 0; font-weight: 700; text-align: right; }
-  .about dl { margin: 0; }
+  footer { margin-top: 26px; color: var(--muted); text-align: center; font-size: .88rem; }
+  footer .site-url { color: var(--accent); font-weight: 700; }
 
-  footer {
-    border-top: 1px solid var(--line);
-    padding: 28px 0 40px;
-    color: var(--muted);
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translate(-50%, 16px);
+    background: var(--accent);
+    color: var(--accent-dark);
+    font-weight: 800;
+    font-size: .9rem;
+    padding: 11px 22px;
+    border-radius: 999px;
+    box-shadow: 0 14px 30px -10px rgba(46, 229, 157, .6);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s, transform .25s;
+    z-index: 50;
+    max-width: calc(100% - 32px);
     text-align: center;
-    font-size: .92rem;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
   }
 </style>
 </head>
 <body>
 
-<header class="site">
-  <div class="wrap">
-    <nav>
-      <div class="brand">Riyoo<span> .</span> RiideV</div>
-      <div class="links">
-        <a href="#tentang">Tentang</a>
-        <a href="#keahlian">Keahlian</a>
-        <a href="#project">Project</a>
-        <a href="portofolio.html">Portofolio</a>
-        <a href="#kontak">Kontak</a>
-      </div>
-    </nav>
-  </div>
-</header>
-
 <main>
   <div class="wrap">
-    <div class="hero">
+    <div class="profile">
+      <div class="avatar" aria-hidden="true">R</div>
       <span class="badge">Progamer • Calon Engineering Developer</span>
       <h1>Halo, saya <span class="name">Riyoo</span></h1>
-      <p class="lead">Developer dari Pontianak, Kalimantan Barat. Bisa bikin Web &amp; Bot WhatsApp — semuanya dibuat pakai HP dari HP.</p>
-      <div class="actions">
-        <a class="btn primary" href="https://github.com/riideV12" target="_blank" rel="noopener">Lihat GitHub</a>
-        <a class="btn ghost" href="https://wa.me/6285393087071" target="_blank" rel="noopener">Chat via WhatsApp</a>
+      <p class="bio">Dari <strong>Pontianak, Kalimantan Barat</strong>. Bisa bikin Web &amp; Bot WhatsApp — semuanya dibuat pakai HP dari HP. Semua link saya ada di sini:</p>
+    </div>
+
+    <div class="share-row">
+      <button class="share-btn primary" id="shareBtn" type="button">↗ Bagikan</button>
+      <button class="share-btn ghost" id="copyPageBtn" type="button">⧉ Salin Link</button>
+    </div>
+
+    <div class="links">
+      <div class="linkrow">
+        <span class="icon wa" aria-hidden="true">💬</span>
+        <a class="link-main" href="https://wa.me/6285393087071" target="_blank" rel="noopener">
+          <span class="link-title">Chat WhatsApp</span>
+          <span class="link-sub">wa.me/6285393087071</span>
+        </a>
+        <button class="copy-btn" type="button" data-copy="https://wa.me/6285393087071" aria-label="Salin link WhatsApp">Salin</button>
+      </div>
+
+      <div class="linkrow">
+        <span class="icon gh" aria-hidden="true">🐙</span>
+        <a class="link-main" href="https://github.com/riideV12" target="_blank" rel="noopener">
+          <span class="link-title">GitHub</span>
+          <span class="link-sub">@riideV12 — project &amp; kode saya</span>
+        </a>
+        <button class="copy-btn" type="button" data-copy="https://github.com/riideV12" aria-label="Salin link GitHub">Salin</button>
+      </div>
+
+      <div class="linkrow">
+        <span class="icon fb" aria-hidden="true">f</span>
+        <a class="link-main" href="https://www.facebook.com/Rioganz" target="_blank" rel="noopener">
+          <span class="link-title">Facebook</span>
+          <span class="link-sub">facebook.com/Rioganz</span>
+        </a>
+        <button class="copy-btn" type="button" data-copy="https://www.facebook.com/Rioganz" aria-label="Salin link Facebook">Salin</button>
+      </div>
+
+      <div class="linkrow">
+        <span class="icon pf" aria-hidden="true">💼</span>
+        <a class="link-main" href="portofolio.html">
+          <span class="link-title">Portofolio</span>
+          <span class="link-sub">Lihat semua project saya</span>
+        </a>
+        <button class="copy-btn" type="button" data-copy="https://riidev12.github.io/portofolio.html" aria-label="Salin link portofolio">Salin</button>
       </div>
     </div>
 
-    <section id="tentang">
-      <h2 class="section-title">Tentang saya</h2>
-      <p class="section-sub">Kenalan singkat dulu ya.</p>
-      <div class="card">
-        <dl>
-          <div class="row"><dt>Nama</dt><dd>Riyoo</dd></div>
-          <div class="row"><dt>Julukan</dt><dd>Progamer / RiideV</dd></div>
-          <div class="row"><dt>Asal</dt><dd>Pontianak, Kalimantan Barat</dd></div>
-          <div class="row"><dt>Hobi</dt><dd>Calon Engineering Developer</dd></div>
-          <div class="row"><dt>Fokus belajar</dt><dd>Web &amp; Bot WhatsApp</dd></div>
-        </dl>
+    <section class="about" aria-label="Tentang Riyoo">
+      <h2>Tentang singkat</h2>
+      <dl>
+        <div class="row"><dt>Nama</dt><dd>Riyoo (RiideV)</dd></div>
+        <div class="row"><dt>Asal</dt><dd>Pontianak, Kalimantan Barat</dd></div>
+        <div class="row"><dt>Fokus belajar</dt><dd>Web &amp; Bot WhatsApp</dd></div>
+      </dl>
+      <div class="chips">
+        <span class="chip">HTML • CSS</span>
+        <span class="chip">Linux</span>
+        <span class="chip">Mobile Development</span>
+        <span class="chip">Bot WhatsApp</span>
       </div>
     </section>
 
-    <section id="keahlian">
-      <h2 class="section-title">Keahlian</h2>
-      <p class="section-sub">Sedang saya pelajari dan kembangkan.</p>
-      <div class="grid">
-        <div class="card">
-          <h3>Engineering Development</h3>
-          <p>Belajar membangun dan mengelola project di HP: instal package, menjalankan script, dan mengatur project langsung dari ponsel.</p>
-          <span class="tag">Mobile Development • Linux</span>
-        </div>
-        <div class="card">
-          <h3>Bikin Web</h3>
-          <p>Membuat halaman web sederhana dengan HTML dan CSS, lalu menerbitkannya lewat GitHub Pages.</p>
-          <span class="tag">HTML &bull; CSS</span>
-        </div>
-        <div class="card">
-          <h3>Bot WhatsApp</h3>
-          <p>Membangun bot WhatsApp untuk membantu otomasi dan membalas pesan secara otomatis.</p>
-          <span class="tag">Bot &bull; Otomasi</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="project">
-      <h2 class="section-title">Project di GitHub</h2>
-      <p class="section-sub">Sebagian project yang sudah dibuat.</p>
-      <div class="actions" style="justify-content:flex-start;margin-bottom:24px">
-        <a class="btn ghost" href="portofolio.html">Lihat semua portofolio &rarr;</a>
-      </div>
-      <div class="grid">
-        <div class="card">
-          <h3>AI-nya Seprita</h3>
-          <p>Halaman chat AI berbasis web yang dibuat sebagai project belajar.</p>
-          <p style="margin-top:14px"><a href="https://github.com/riideV12/ai-nya-seprita" target="_blank" rel="noopener">Buka repo &rarr;</a></p>
-        </div>
-        <div class="card">
-          <h3>Web Pertama Gue</h3>
-          <p>Website pertama buatan saya — awal perjalanan belajar bikin web dari HP.</p>
-          <p style="margin-top:14px"><a href="https://github.com/riideV12/web.pertama.gueV1" target="_blank" rel="noopener">Buka repo &rarr;</a></p>
-        </div>
-        <div class="card">
-          <h3>Website Profil Ini</h3>
-          <p>Repo <code>riidev12.github.io</code> — website profil yang sedang kamu kunjungi.</p>
-          <p style="margin-top:14px"><a href="https://github.com/riideV12/riidev12.github.io" target="_blank" rel="noopener">Buka repo &rarr;</a></p>
-        </div>
-      </div>
-    </section>
-
-    <section id="kontak">
-      <h2 class="section-title">Kontak</h2>
-      <p class="section-sub">Mau ngobrol atau lihat project lain? Silakan mampir.</p>
-      <div class="grid">
-        <div class="card">
-          <h3>GitHub</h3>
-          <p><a href="https://github.com/riideV12" target="_blank" rel="noopener">github.com/riideV12</a></p>
-        </div>
-        <div class="card">
-          <h3>WhatsApp</h3>
-          <p><a href="https://wa.me/6285393087071" target="_blank" rel="noopener">Chat saya di WhatsApp</a></p>
-        </div>
-      </div>
-    </section>
+    <footer>
+      &copy; <span id="year"></span> Riyoo (RiideV) • Dibuat pakai HP dari HP<br>
+      <span class="site-url">riidev12.github.io</span>
+    </footer>
   </div>
 </main>
 
-<footer>
-  <div class="wrap">
-    &copy; <span id="year"></span> Riyoo (RiideV) &bull; Dibuat pakai HP dari HP
-  </div>
-</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
+
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(pesan) {
+    toast.textContent = pesan;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2000);
+  }
+
+  function salinTeks(teks, pesan) {
+    function berhasil() { showToast(pesan || "Link tersalin ✓"); }
+    function gagal() { showToast("Gagal menyalin — salin manual ya"); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(teks).then(berhasil, function () {
+        fallbackSalin(teks) ? berhasil() : gagal();
+      });
+    } else {
+      fallbackSalin(teks) ? berhasil() : gagal();
+    }
+  }
+
+  function fallbackSalin(teks) {
+    var ta = document.createElement("textarea");
+    ta.value = teks;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+
+  var pageUrl = window.location.href;
+
+  document.getElementById("copyPageBtn").addEventListener("click", function () {
+    salinTeks(pageUrl, "Link halaman tersalin ✓");
+  });
+
+  document.getElementById("shareBtn").addEventListener("click", function () {
+    if (navigator.share) {
+      navigator.share({
+        title: "Riyoo (RiideV) — Semua Link Saya",
+        text: "GitHub, WhatsApp, Facebook, dan portofolio Riyoo:",
+        url: pageUrl
+      }).catch(function () { /* dibatalkan pengguna */ });
+    } else {
+      salinTeks(pageUrl, "Link tersalin — tinggal tempel buat dibagikan ✓");
+    }
+  });
+
+  document.querySelectorAll(".copy-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      salinTeks(btn.dataset.copy, "Link tersalin ✓");
+    });
+  });
 </script>
 
 </body>
