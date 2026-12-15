@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cek Khodam Lucu - isi nama kamu, tekan tombol, dan temukan khodam random yang bikin ngakak!">
+<title>Cek Khodam Lucu ✨</title>
+<style>
+  :root {
+    --bg: #fff5f9;
+    --bg2: #f0f7ff;
+    --surface: #ffffff;
+    --line: #ffd6e8;
+    --text: #4a3b52;
+    --muted: #9a8aa3;
+    --pink: #ff8fc4;
+    --pink-dark: #ff5fa8;
+    --purple: #b39dff;
+    --yellow: #ffe066;
+    --mint: #9ff5d0;
+    --shadow: 0 18px 40px -18px rgba(255, 95, 168, .45);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 12% 18%, #ffe3f0 0, transparent 42%),
+      radial-gradient(circle at 88% 12%, #e6f0ff 0, transparent 40%),
+      radial-gradient(circle at 78% 88%, #fff6d6 0, transparent 42%),
+      linear-gradient(160deg, var(--bg), var(--bg2));
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 16px;
+  }
+  .wrap { width: min(100%, 540px); }
+
+  .card {
+    background: rgba(255, 255, 255, .85);
+    border: 2px solid var(--line);
+    border-radius: 32px;
+    padding: 34px 26px 30px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: -40% -40% auto auto;
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, rgba(255, 143, 196, .35), transparent 70%);
+    pointer-events: none;
+  }
+
+  .crown { font-size: 2.6rem; line-height: 1; margin-bottom: 6px; animation: bob 3s ease-in-out infinite; }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-8px) rotate(4deg); } }
+
+  h1 { font-size: clamp(1.6rem, 6vw, 2.1rem); margin: 0 0 6px; letter-spacing: -.01em; }
+  h1 .grad {
+    background: linear-gradient(90deg, var(--pink-dark), var(--purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .sub { color: var(--muted); margin: 0 auto 24px; max-width: 360px; font-size: .98rem; }
+
+  label { display: block; text-align: left; font-weight: 700; font-size: .9rem; margin: 0 4px 8px; color: var(--text); }
+  input {
+    width: 100%;
+    padding: 15px 18px;
+    border-radius: 18px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--text);
+    font-size: 1rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  input::placeholder { color: #c9b9d1; }
+  input:focus { border-color: var(--pink); box-shadow: 0 0 0 4px rgba(255, 143, 196, .22); }
+
+  .btn {
+    width: 100%;
+    margin-top: 16px;
+    padding: 16px;
+    border: none;
+    border-radius: 18px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    font-family: inherit;
+    color: #fff;
+    cursor: pointer;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    box-shadow: 0 12px 24px -10px rgba(255, 95, 168, .7);
+    transition: transform .15s ease, box-shadow .2s ease, filter .2s;
+    position: relative;
+  }
+  .btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
+  .btn:active { transform: translateY(1px) scale(.99); }
+  .btn:disabled { cursor: not-allowed; filter: grayscale(.3) brightness(.95); transform: none; }
+
+  .result {
+    margin-top: 22px;
+    min-height: 0;
+    opacity: 0;
+    transform: translateY(12px) scale(.96);
+    transition: opacity .4s ease, transform .4s ease;
+  }
+  .result.show { opacity: 1; transform: translateY(0) scale(1); }
+
+  .result-inner {
+    border-radius: 24px;
+    padding: 24px 20px;
+    background: linear-gradient(160deg, #fff, #fff6fb);
+    border: 2px dashed var(--pink);
+    position: relative;
+  }
+  .result-emoji { font-size: 3.4rem; line-height: 1; display: block; margin-bottom: 10px; animation: pop .5s ease; }
+  @keyframes pop { 0% { transform: scale(0) rotate(-20deg); } 70% { transform: scale(1.15) rotate(6deg); } 100% { transform: scale(1) rotate(0); } }
+  .result-label { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .result-name { font-size: 1.45rem; font-weight: 800; margin: 2px 0 8px; color: var(--pink-dark); }
+  .result-desc { color: var(--text); margin: 0 0 14px; font-size: .98rem; }
+  .chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .chip {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 700;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    color: var(--muted);
+  }
+  .chip.power { color: #b8860b; border-color: #ffe066; background: #fffbe6; }
+  .chip.aura { color: #6c5ce7; border-color: #d9d2ff; background: #f4f2ff; }
+
+  .loading { margin-top: 22px; color: var(--muted); font-weight: 700; }
+  .dots::after { content: ""; animation: dots 1.2s steps(4, end) infinite; }
+  @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+
+  .note { margin-top: 20px; font-size: .8rem; color: var(--muted); }
+  .note a { color: var(--pink-dark); font-weight: 700; text-decoration: none; }
+  .note a:hover { text-decoration: underline; }
+
+  .confetti {
+    position: fixed;
+    top: -10px;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 99;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    to { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="crown">🔮✨</div>
+      <h1>Cek <span class="grad">Khodam</span> Kamu!</h1>
+      <p class="sub">Isi nama kamu, tekan tombolnya, dan lihat khodam random yang siap menemani hari-harimu (gak jelas tapi seru).</p>
+
+      <label for="nama">Nama kamu</label>
+      <input id="nama" type="text" placeholder="Contoh: Riyoo" maxlength="40" autocomplete="off" />
+
+      <button id="cekBtn" class="btn" type="button">🔍 Cek Khodam Sekarang</button>
+
+      <div id="loading" class="loading" style="display:none">
+        Menghubungi alam gaib<span class="dots"></span>
+      </div>
+
+      <div id="result" class="result" aria-live="polite">
+        <div class="result-inner">
+          <span class="result-emoji" id="rEmoji">👻</span>
+          <div class="result-label">Khodam kamu adalah</div>
+          <div class="result-name" id="rName">—</div>
+          <p class="result-desc" id="rDesc">—</p>
+          <div class="chips">
+            <span class="chip power" id="rPower">Power: ?</span>
+            <span class="chip aura" id="rAura">Aura: ?</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="note">Hasil 100% random &amp; cuma buat lucu-lucuan ya. Balik ke <a href="index.html">profil Riyoo</a>.</p>
+    </div>
+  </div>
+
+<script>
+  const khodam = [
+    { emoji: "🐈", name: "Kucing Oren Rebahan", desc: "Khodam ini cuma mau tidur, makan, dan minta dibelai. Kekuatan utamanya: bikin kamu ikut malas.", power: "10%", aura: "Ngantuk" },
+    { emoji: "🧟", name: "Pocong Suka Ngaret", desc: "Selalu datang terlambat ke acara penting. Tapi kalau kamu butuh teman nongkrong, dia paling semangat.", power: "42%", aura: "Santai" },
+    { emoji: "🍜", name: "Mie Ayam Penjaga Malam", desc: "Khodam berbentuk semangkuk mie ayam hangat. Muncul tiap kamu lapar jam 11 malam.", power: "77%", aura: "Gurih" },
+    { emoji: "📶", name: "WiFi Tetangga", desc: "Sinyalnya penuh tapi password-nya gak pernah ketemu. Melambangkan harapan yang selalu buffering.", power: "33%", aura: "Lemot" },
+    { emoji: "🦆", name: "Bebek Kolektor Utang", desc: "Selalu bilang 'nanti aku bayar'. Khodam ini jago bikin kamu sabar tingkat dewa.", power: "55%", aura: "Nagih" },
+    { emoji: "🛵", name: "Ojol Langit", desc: "Siap antar kamu ke mana saja, tapi ongkosnya pakai doa. Cepat, tepat, tapi suka nanya alamat.", power: "68%", aura: "Ngebut" },
+    { emoji: "🥟", name: "Bakso Kepiting Gaib", desc: "Muncul di mangkuk kamu pas lagi laper. Kalau dipanggil, jawabannya: 'tambah?'", power: "80%", aura: "Mantap" },
+    { emoji: "🧦", name: "Kaos Kaki Hilang", desc: "Pasanganmu selalu hilang entah ke mana. Misteri terbesar dalam hidupmu.", power: "21%", aura: "Misterius" },
+    { emoji: "🎮", name: "Progamer Sultan", desc: "Khodam ini bisa main game 24 jam tanpa tidur. Kekuatan: jari gesit, tapi tugas sekolah terbengkalai.", power: "90%", aura: "Kompetitif" },
+    { emoji: "🐟", name: "Ikan Cupang Galak", desc: "Kecil tapi berani ngelawan siapa aja. Sayangnya cuma berani di depan cermin.", power: "60%", aura: "Berani" },
+    { emoji: "🍕", name: "Pizza Sisa Kemarin", desc: "Masih enak, masih hangat di hati. Khodam penyelamat lapar tengah malam.", power: "47%", aura: "Hemat" },
+    { emoji: "🌙", name: "Bulan Suka Begadang", desc: "Selalu menemani kamu scroll HP jam 3 pagi. Teman setia insomnia.", power: "72%", aura: "Night Owl" },
+    { emoji: "🧸", name: "Boneka Baper", desc: "Khodam yang gampang tersentuh. Nonton iklan sedih aja bisa nangis.", power: "38%", aura: "Sensitif" },
+    { emoji: "🪑", name: "Kursi Lipat Setia", desc: "Selalu siap dipakai, tapi kalau dilipat suka jepit tangan. Relatable.", power: "50%", aura: "Setia" },
+    { emoji: "🐸", name: "Katak Lompat Rezeki", desc: "Khodam pembawa hoki. Sekali muncul, dompet tiba-tiba ada uang koin.", power: "85%", aura: "Hoki" },
+    { emoji: "☕", name: "Kopi Tumpah", desc: "Selalu bikin baju putih kamu jadi motif baru. Khodam seni abstrak.", power: "44%", aura: "Kreatif" },
+    { emoji: "🛌", name: "Selimut Ajaib", desc: "Kalau dipakai, langsung gak bisa bangun. Kekuatan: mengalahkan 12 alarm.", power: "95%", aura: "Nyaman" },
+    { emoji: "🧋", name: "Boba Overdose", desc: "Khodam manis yang bikin gula darah naik. Bahagia sesaat, nagih selamanya.", power: "66%", aura: "Manis" },
+    { emoji: "🐔", name: "Ayam Jam 5 Pagi", desc: "Khodam alarm alami. Berkokok tepat waktu, gak peduli kamu masih ngantuk.", power: "58%", aura: "Disiplin" },
+    { emoji: "🦄", name: "Unicorn Imajiner", desc: "Khodam yang cuma kamu yang bisa lihat. Eksklusif, tapi suka ngilang pas difoto.", power: "88%", aura: "Langka" },
+    { emoji: "🍟", name: "Kentang Goreng Terakhir", desc: "Selalu direbutkan semua orang. Khodam paling berharga di meja makan.", power: "73%", aura: "Perebutan" },
+    { emoji: "📚", name: "Buku yang Gak Dibaca", desc: "Dibeli pas semester awal, gak pernah dibuka. Melambangkan tekad yang semangat di awal doang.", power: "29%", aura: "Niat" },
+    { emoji: "🕹️", name: "Khodam AFK", desc: "Ada tapi gak gerak. Kalau disuruh, jawabnya 'bentar'. Bisa berjam-jam.", power: "15%", aura: "Idle" },
+    { emoji: "🌮", name: "Taco Gaib", desc: "Muncul tiap kamu buka aplikasi makanan. Khodam pemicu lapar mendadak.", power: "62%", aura: "Lapar" },
+    { emoji: "🐼", name: "Panda Ngemil", desc: "Khodam yang kerjanya makan dan tidur. Produktif? Gak juga. Bahagia? Iya.", power: "70%", aura: "Santuy" }
+  ];
+
+  const auras = ["Legendaris", "Epic", "Mythic", "Langka", "Rare", "Misterius", "Hoki", "Ngakak"];
+
+  const namaInput = document.getElementById("nama");
+  const cekBtn = document.getElementById("cekBtn");
+  const loading = document.getElementById("loading");
+  const result = document.getElementById("result");
+  const rEmoji = document.getElementById("rEmoji");
+  const rName = document.getElementById("rName");
+  const rDesc = document.getElementById("rDesc");
+  const rPower = document.getElementById("rPower");
+  const rAura = document.getElementById("rAura");
+
+  function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  function buatConfetti() {
+    const warna = ["#ff8fc4", "#b39dff", "#ffe066", "#9ff5d0", "#ff5fa8"];
+    for (let i = 0; i < 28; i++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.background = rand(warna);
+      c.style.animationDuration = (1.6 + Math.random() * 1.4) + "s";
+      c.style.animationDelay = (Math.random() * 0.3) + "s";
+      if (Math.random() > 0.5) c.style.borderRadius = "50%";
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 3400);
+    }
+  }
+
+  function cekKhodam() {
+    const nama = namaInput.value.trim();
+    if (!nama) {
+      namaInput.focus();
+      namaInput.placeholder = "Nama kamu dulu ya 😳";
+      namaInput.style.borderColor = "#ff5fa8";
+      setTimeout(() => {
+        namaInput.style.borderColor = "";
+        namaInput.placeholder = "Contoh: Riyoo";
+      }, 1600);
+      return;
+    }
+
+    cekBtn.disabled = true;
+    result.classList.remove("show");
+    loading.style.display = "block";
+
+    setTimeout(() => {
+      const k = rand(khodam);
+      const aura = rand(auras);
+
+      rEmoji.textContent = k.emoji;
+      rName.textContent = k.name;
+      rDesc.textContent = nama + ", " + k.desc;
+      rPower.textContent = "⚡ Power: " + k.power;
+      rAura.textContent = "✨ Aura: " + aura;
+
+      loading.style.display = "none";
+      result.classList.add("show");
+      cekBtn.disabled = false;
+      buatConfetti();
+    }, 1400);
+  }
+
+  cekBtn.addEventListener("click", cekKhodam);
+  namaInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") cekKhodam();
+  });
+</script>
+</body>
+</html>

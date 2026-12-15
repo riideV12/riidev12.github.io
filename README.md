@@ -10,23 +10,23 @@ Dibuat pakai HP dari HP, lalu diterbitkan sebagai GitHub Pages.
 
 ## Isi Website
 
-- **Tentang** — nama, julukan, asal, dan hobi (Calon Engineering Developer)
-- **Keahlian** — Mobile Development/Linux, bikin Web (HTML & CSS), Bot WhatsApp
-- **Tujuan belajar** — menjadi Engineering Developer yang bisa membangun project dari HP
-- **Project** — tautan ke repo `ai-nya-seprita` dan `web.pertama.gueV1`
-- **Kontak** — GitHub dan WhatsApp
+- **Beranda (`index.html`)** — link-in-bio: bio singkat Riyoo (Progamer dari Pontianak, hobi ngoprek Termux), tombol Bagikan/Salin Link, serta link WhatsApp, GitHub, Facebook, Portofolio, dan Cek Khodam. Tampilan mengikuti mode terang/gelap sistem (`prefers-color-scheme`).
+- **Portofolio (`portofolio.html`)** — kartu project dengan filter Web/Bot: `ai-nya-seprita`, `web.pertama.gueV1`, dan repo situs ini.
+- **Cek Khodam (`cek-khodam.html`)** — halaman iseng: isi nama, hasilnya khodam random buat lucu-lucuan.
 
 ## Struktur File
 
 ```text
 .
-├── index.html   # Halaman utama (HTML + CSS + sedikit JavaScript, 1 file)
-└── README.md    # Catatan repo ini
+├── index.html        # Beranda / link-in-bio
+├── portofolio.html   # Halaman portofolio project
+├── cek-khodam.html   # Halaman Cek Khodam Lucu
+└── README.md         # Catatan repo ini
 ```
 
 ## Cara Mengubah
 
-1. Edit `index.html` (teks profilnya ada di bagian Tentang, Keahlian, Project, Kontak)
+1. Edit `index.html` (bio di bagian profil, link di bagian Kontak), `portofolio.html`, atau `cek-khodam.html` sesuai halaman yang mau diubah
 2. Commit perubahan:
 
    ```bash

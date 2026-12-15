@@ -4,9 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Portofolio project Riyoo (RiideV) - kumpulan project web dan bot yang dibuat dari HP.">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0f14">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f7f4">
 <title>Portofolio - Riyoo (RiideV)</title>
 <style>
   :root {
+    color-scheme: dark;
     --bg: #0b0f14;
     --surface: #131a22;
     --line: #243140;
@@ -14,6 +17,21 @@
     --muted: #a7b6c4;
     --accent: #2ee59d;
     --accent-dark: #0b2e21;
+  }
+  /* Ikuti tampilan sistem: terang saat OS mode terang, gelap saat OS mode gelap */
+  @media (prefers-color-scheme: light) {
+    :root {
+      color-scheme: light;
+      --bg: #f3f7f4;
+      --surface: #ffffff;
+      --line: #d9e6de;
+      --text: #13221a;
+      --muted: #4f6459;
+      --accent: #067647;
+      --accent-dark: #ffffff;
+    }
+    header.site { background: rgba(255, 255, 255, .92); }
+    .tag { background: #dcf5e8; }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -25,6 +43,7 @@
     line-height: 1.6;
   }
   a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
   .wrap { width: min(100% - 32px, 960px); margin: 0 auto; }
 
   header.site {
@@ -147,7 +166,7 @@
     <div class="hero">
       <span class="badge">Portofolio Project</span>
       <h1>Karya <span class="name">Riyoo</span></h1>
-      <p class="lead">Kumpulan project web dan bot yang saya buat dan pelajari dari HP. Tekan kartu untuk melihat repo-nya.</p>
+      <p class="lead">Kumpulan project web dan bot yang saya buat dan pelajari dari HP sambil ngoprek Termux. Tekan kartu untuk melihat repo-nya.</p>
     </div>
 
     <div class="filters" id="filters">

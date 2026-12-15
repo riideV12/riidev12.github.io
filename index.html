@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Semua link Riyoo (RiideV) dalam satu halaman: GitHub, WhatsApp, Facebook, dan portofolio project.">
-<meta name="theme-color" content="#0b0f14">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0f14">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f7f4">
 <meta property="og:title" content="Riyoo (RiideV) — Semua Link Saya">
 <meta property="og:description" content="GitHub, WhatsApp, Facebook, dan portofolio project Riyoo dari Pontianak. Dibuat pakai HP dari HP.">
 <meta property="og:type" content="website">
@@ -12,6 +13,7 @@
 <title>Riyoo (RiideV) — Semua Link Saya</title>
 <style>
   :root {
+    color-scheme: dark;
     --bg: #0b0f14;
     --surface: #131a22;
     --line: #243140;
@@ -19,6 +21,33 @@
     --muted: #a7b6c4;
     --accent: #2ee59d;
     --accent-dark: #0b2e21;
+  }
+  /* Ikuti tampilan sistem: terang saat OS mode terang, gelap saat OS mode gelap */
+  @media (prefers-color-scheme: light) {
+    :root {
+      color-scheme: light;
+      --bg: #f3f7f4;
+      --surface: #ffffff;
+      --line: #d9e6de;
+      --text: #13221a;
+      --muted: #4f6459;
+      --accent: #067647;
+      --accent-dark: #ffffff;
+    }
+    body {
+      background:
+        radial-gradient(circle at 15% 0%, rgba(6, 118, 71, .13), transparent 45%),
+        radial-gradient(circle at 90% 12%, rgba(37, 99, 235, .10), transparent 42%),
+        var(--bg);
+      background-attachment: fixed;
+    }
+    .avatar { background: linear-gradient(140deg, var(--accent), #0369a1); color: #ffffff; }
+    .chip { background: #dcf5e8; }
+    .icon.wa { background: #dcf5e8; }
+    .icon.gh { background: #e2e8f0; }
+    .icon.fb { background: #dbeafe; }
+    .icon.pf { background: #fef3c7; }
+    .icon.kd { background: #f5d9f0; }
   }
   * { box-sizing: border-box; }
   body {
@@ -35,6 +64,7 @@
   }
   a { color: inherit; }
   button { font: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
   .wrap { width: min(100% - 32px, 480px); margin: 0 auto; padding: 44px 0 36px; }
 
   .profile { text-align: center; }
@@ -108,6 +138,7 @@
   .icon.gh { background: #223140; }
   .icon.fb { background: #153a6b; font-weight: 800; color: #dbeafe; }
   .icon.pf { background: #3a2d10; }
+  .icon.kd { background: #3f1538; }
   .link-main { flex: 1; min-width: 0; text-decoration: none; }
   .link-title { display: block; font-weight: 800; line-height: 1.3; }
   .link-sub { display: block; color: var(--muted); font-size: .88rem; overflow-wrap: anywhere; }
@@ -186,7 +217,7 @@
       <div class="avatar" aria-hidden="true">R</div>
       <span class="badge">Progamer • Calon Engineering Developer</span>
       <h1>Halo, saya <span class="name">Riyoo</span></h1>
-      <p class="bio">Dari <strong>Pontianak, Kalimantan Barat</strong>. Bisa bikin Web &amp; Bot WhatsApp — semuanya dibuat pakai HP dari HP. Semua link saya ada di sini:</p>
+      <p class="bio">Progamer dari <strong>Pontianak, Kalimantan Barat</strong> yang hobi <strong>ngoprek Termux</strong>. Bisa bikin Web &amp; Bot WhatsApp — semuanya dibuat pakai HP dari HP. Semua link saya ada di sini:</p>
     </div>
 
     <div class="share-row">
@@ -194,7 +225,7 @@
       <button class="share-btn ghost" id="copyPageBtn" type="button">⧉ Salin Link</button>
     </div>
 
-    <div class="links">
+    <div class="links" id="kontak">
       <div class="linkrow">
         <span class="icon wa" aria-hidden="true">💬</span>
         <a class="link-main" href="https://wa.me/6285393087071" target="_blank" rel="noopener">
@@ -230,17 +261,29 @@
         </a>
         <button class="copy-btn" type="button" data-copy="https://riidev12.github.io/portofolio.html" aria-label="Salin link portofolio">Salin</button>
       </div>
+
+      <div class="linkrow">
+        <span class="icon kd" aria-hidden="true">🔮</span>
+        <a class="link-main" href="cek-khodam.html">
+          <span class="link-title">Cek Khodam Lucu</span>
+          <span class="link-sub">Iseng dulu — khodam random kamu</span>
+        </a>
+        <button class="copy-btn" type="button" data-copy="https://riidev12.github.io/cek-khodam.html" aria-label="Salin link Cek Khodam">Salin</button>
+      </div>
     </div>
 
     <section class="about" aria-label="Tentang Riyoo">
       <h2>Tentang singkat</h2>
       <dl>
         <div class="row"><dt>Nama</dt><dd>Riyoo (RiideV)</dd></div>
+        <div class="row"><dt>Julukan</dt><dd>Progamer</dd></div>
         <div class="row"><dt>Asal</dt><dd>Pontianak, Kalimantan Barat</dd></div>
+        <div class="row"><dt>Hobi</dt><dd>Ngoprek Termux</dd></div>
         <div class="row"><dt>Fokus belajar</dt><dd>Web &amp; Bot WhatsApp</dd></div>
       </dl>
       <div class="chips">
         <span class="chip">HTML • CSS</span>
+        <span class="chip">Termux</span>
         <span class="chip">Linux</span>
         <span class="chip">Mobile Development</span>
         <span class="chip">Bot WhatsApp</span>
